@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
+      historyApiFallback: true,
       proxy: {
         '/api': {
           target: proxyTarget,
@@ -15,6 +16,10 @@ export default defineConfig(({ mode }) => {
           secure: false,
         },
       },
+    },
+    build: {
+      outDir: 'dist',
+      publicDir: 'public',
     },
   }
 })
