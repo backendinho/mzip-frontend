@@ -9,12 +9,21 @@ const api = axios.create({
   },
 })
 
-// Request interceptor: attach JWT token
+// Request interceptor: attach JWT token (skip for public endpoints)
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('jwt_token')
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`
+    // Skip Authorization header for public endpoints
+    const publicEndpoints = ['auth/discord', 'auth/login', 'public/']
+    const isPublicEndpoint = publicEndpoints.some(endpoint => {
+      const configUrl = config.url || ''
+      return configUrl.includes(endpoint) || configUrl.startsWith('/' + endpoint)
+    })
+    
+    if (!isPublicEndpoint) {
+      const token = localStorage.getItem('jwt_token')
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`
+      }
     }
     return config
   },

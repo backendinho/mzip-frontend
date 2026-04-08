@@ -21,13 +21,14 @@ export default function AuthCallback() {
       return
     }
 
-    api.post(`/auth/discord?code=${encodeURIComponent(code)}`)
+    api.post(`auth/discord?code=${encodeURIComponent(code)}`)
       .then(res => {
         const { token, user } = res.data
         login(token, user)
         navigate('/', { replace: true })
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error('Discord auth error:', error)
         navigate('/login', { replace: true })
       })
   }, [])
